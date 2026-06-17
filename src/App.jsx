@@ -67,15 +67,15 @@ export default function App() {
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-sans antialiased transition-colors duration-300">
       
-      {/* BRAND NEW NAVIGATION BAR CONTAINER */}
-      <nav className="sticky top-0 z-40 w-full border-b border-zinc-200 dark:border-zinc-900 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md">
+           {/* FULLY RESPONSIVE MOBILE-OPTIMIZED NAVIGATION BAR */}
+      <nav className="sticky top-0 z-40 w-full border-b border-zinc-200 dark:border-zinc-900 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md py-4 md:py-0">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-20 items-center justify-between gap-4">
+          <div className="flex flex-col md:flex-row md:h-20 items-center justify-between gap-4">
             
-            {/* Custom Brand Logos Setup */}
-            <div className="flex flex-shrink-0 flex-col justify-center">
+            {/* Brand Logo Info Column */}
+            <div className="flex flex-shrink-0 flex-col justify-center items-center md:items-start text-center md:text-left w-full md:w-auto">
               <div className="flex items-center gap-2">
-                <div className="h-2.5 w-2.5 bg-red-500 rotate-45 animate-spin-slow" />
+                <div className="h-2.5 w-2.5 bg-red-500 rotate-45" />
                 <h1 className="text-xl font-black uppercase tracking-wider text-zinc-900 dark:text-white md:text-2xl">
                   Valo<span className="text-red-500">Skin</span>
                 </h1>
@@ -83,13 +83,13 @@ export default function App() {
               <span className="text-[10px] uppercase tracking-widest text-zinc-500 font-mono font-bold mt-0.5">Created by JtobiasDev</span>
             </div>
 
-            {/* Inputs & Modes Navigation Utilities */}
-            <div className="flex items-center gap-4 flex-1 justify-end max-w-xl">
-              <form onSubmit={handleSearchSubmit} className="relative max-w-xs w-full flex items-center bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg overflow-hidden focus-within:border-red-500 transition-all">
+            {/* Form Input Utilities Box - Fixed Mobile Compression */}
+            <div className="flex flex-row items-center gap-3 w-full md:w-auto md:flex-1 md:justify-end md:max-w-xl">
+              <form onSubmit={handleSearchSubmit} className="relative flex flex-1 md:max-w-sm items-center bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg overflow-hidden focus-within:border-red-500 transition-all">
                 <input
                   type="text"
                   placeholder="Search arsenal..."
-                  className="w-full px-4 py-2 bg-transparent text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none"
+                  className="w-full px-4 py-2 text-sm bg-transparent text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none"
                   value={inputValue}
                   onChange={(e) => {
                     setInputValue(e.target.value);
@@ -101,19 +101,19 @@ export default function App() {
                 </button>
               </form>
 
-              {/* Theme Selector Toggle Button */}
+              {/* Theme Toggle Button */}
               <button
                 onClick={() => setDarkMode(!darkMode)}
-                className="p-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:text-red-500 dark:hover:text-red-400 transition-colors cursor-pointer text-sm"
-                title="Toggle visual mode"
+                className="p-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:text-red-500 dark:hover:text-zinc-200 transition-colors cursor-pointer text-sm whitespace-nowrap h-[38px] flex items-center"
               >
-                {darkMode ? '☀️ Light' : '🌙 Dark'}
+                {darkMode ? '☀️' : '🌙'}
               </button>
             </div>
 
           </div>
         </div>
       </nav>
+
 
       {/* FIXED STICKY CATEGORY TOOLBAR BAR */}
       <div className="bg-white/40 dark:bg-zinc-900/40 border-b border-zinc-200 dark:border-zinc-900 sticky top-20 z-30 backdrop-blur-sm py-4">
